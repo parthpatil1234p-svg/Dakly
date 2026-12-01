@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "Dakly - Transactional Email Engine",
   "short_name": "Dakly",
   "description": "Zero-setup headless transactional email delivery engine for developers.",
@@ -7,6 +8,11 @@
   "background_color": "#080a0f",
   "theme_color": "#6366f1",
   "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "/logo-square-animated.svg",
       "sizes": "192x192 512x512",

@@ -3,16 +3,138 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dakly — Transactional email from your Gmail</title>
-    <meta name="description" content="Send verification codes, receipts, and account updates through your own Gmail. Connect a sender, get an API key, and inspect every delivery in Dakly." />
+    <title>Dakly — Free Transactional Email API from Your Gmail</title>
+    <meta name="description" content="Send verification codes, OTPs, receipts, and account updates through your own Gmail. Connect a sender, get an API key, and inspect every delivery in Dakly." />
+    <meta name="keywords" content="transactional email api, gmail smtp api, free email microservice, send otp via gmail, gmail transactional email, nodemailer failover, dakly" />
+    <meta name="author" content="Dakly" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#f4f1e9" />
     <link rel="canonical" href="https://dakly.disheera.site/" />
     <link rel="icon" type="image/svg+xml" href="/dakly-mark.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Social Search Previews -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Dakly — Your app. Your Gmail. Mail, handled." />
-    <meta property="og:description" content="Transactional email through your own Gmail. An open source API for verification codes, receipts, and account updates." />
+    <meta property="og:site_name" content="Dakly" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://dakly.disheera.site/" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dakly","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://dakly.disheera.site/","license":"https://github.com/parthpatil1234p-svg/Dakly/blob/main/LICENSE"}</script>
+    <meta property="og:title" content="Dakly — Your app. Your Gmail. Mail, handled." />
+    <meta property="og:description" content="Transactional email through your own Gmail. An open-source API for verification codes, OTPs, receipts, and account updates." />
+    <meta property="og:image" content="https://dakly.disheera.site/og-image.png" />
+    <meta property="og:image:secure_url" content="https://dakly.disheera.site/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dakly — Headless Transactional Email Engine for Developers" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://dakly.disheera.site/" />
+    <meta name="twitter:title" content="Dakly — Free Transactional Email API from Your Gmail" />
+    <meta name="twitter:description" content="Send verification codes, receipts, and account updates through your own Gmail with multi-sender failover and delivery logs." />
+    <meta name="twitter:image" content="https://dakly.disheera.site/og-image.png" />
+    <meta name="twitter:image:alt" content="Dakly — Headless Transactional Email Engine for Developers" />
+
+    <!-- Google Rich Results Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://dakly.disheera.site/#website",
+            "url": "https://dakly.disheera.site/",
+            "name": "Dakly",
+            "description": "Free open-source transactional email API powered by your own Gmail accounts.",
+            "publisher": { "@id": "https://dakly.disheera.site/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://dakly.disheera.site/#organization",
+            "name": "Dakly",
+            "url": "https://dakly.disheera.site/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://dakly.disheera.site/apple-touch-icon.png",
+              "width": 180,
+              "height": 180
+            },
+            "sameAs": [
+              "https://github.com/parthpatil1234p-svg/Dakly"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "daklysupport@disheera.site",
+              "contactType": "customer support"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://dakly.disheera.site/#software",
+            "name": "Dakly",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://dakly.disheera.site/",
+            "image": "https://dakly.disheera.site/og-image.png",
+            "description": "Send verification codes, receipts, and account updates through your own Gmail with multi-account failover, warm-up, bounce suppression, and delivery logs.",
+            "license": "https://github.com/parthpatil1234p-svg/Dakly/blob/main/LICENSE",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://dakly.disheera.site/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What do I need to get started?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A Dakly account, a Gmail account with 2-Step Verification, and a Google App Password. Create a project in the console to connect your sender and get an API key. Some Google accounts do not support App Passwords."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many emails can I send?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sending is subject to your Gmail account's limits. Dakly tracks each connected sender's daily quota; warm-up can lower that quota initially. Check Senders in the console for your current allowance."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Dakly free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dakly is open source under the MIT license. You bring your Gmail account. If you host the service yourself, infrastructure costs and your provider's limits still apply."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use my own email address?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if it is already verified as a 'Send mail as' alias in the connected Gmail account. Add that alias to your project, then specify it when sending."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens when delivery fails?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Inspect the response and delivery log for the failure reason. Dakly supports backup senders, bounce suppression, and signed webhooks. A successful SMTP send does not guarantee placement in the recipient's inbox."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <script>try { if (localStorage.getItem('dakly_theme') === 'dark') document.documentElement.classList.add('dark'); } catch { /* Storage may be unavailable. */ }</script>
     <!-- Google Tag Manager (GTM-KLWPL4RZ) -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KLWPL4RZ"></script>

@@ -331,7 +331,7 @@ class Dakly {
       vars: {
         name: options.name || 'there',
         appName: options.appName || 'Our Platform',
-        loginUrl: options.loginUrl || 'https://dakly.cc.cd',
+        loginUrl: options.loginUrl || 'https://dakly.disheera.site',
         supportEmail: options.supportEmail || 'support@dakly.com',
       },
     });

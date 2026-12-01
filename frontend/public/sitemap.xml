@@ -10,12 +10,12 @@
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://dakly.disheera.site/og-image.svg</image:loc>
-      <image:title>Dakly | Zero-Setup Headless Transactional Email Engine</image:title>
+      <image:loc>https://dakly.disheera.site/og-image.png</image:loc>
+      <image:title>Dakly | Free Transactional Email API from Your Gmail</image:title>
       <image:caption>Free Gmail transactional email microservice with automated failover, Smart Warm-up, and real-time analytics.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://dakly.disheera.site/logo-square-animated.svg</image:loc>
+      <image:loc>https://dakly.disheera.site/apple-touch-icon.png</image:loc>
       <image:title>Dakly Logo</image:title>
       <image:caption>Dakly Transactional Email Microservice Engine Icon</image:caption>
     </image:image>

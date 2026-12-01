@@ -3,10 +3,7 @@ User-agent: *
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
-Allow: /api/send
-Allow: /api/ping
-Disallow: /api/auth/
-Disallow: /api/projects/*/senders
+Disallow: /api/
 
 # AI Search Crawlers & LLM Ingestion (AEO / GEO Optimization)
 User-agent: Googlebot
@@ -39,5 +36,5 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# Sitemap & LLMs Manifests
+# Sitemap
 Sitemap: https://dakly.disheera.site/sitemap.xml

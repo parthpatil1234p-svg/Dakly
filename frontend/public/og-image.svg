@@ -29,7 +29,7 @@
     
     <!-- Title -->
     <text x="108" y="60" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="64" font-weight="900" letter-spacing="-1">
-      Dakly<tspan fill="#818cf8">.io</tspan>
+      Dakly
     </text>
   </g>
 
@@ -73,7 +73,7 @@
   <!-- Bottom Bar -->
   <g transform="translate(100, 560)">
     <text x="0" y="0" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'JetBrains Mono', monospace" font-size="15" font-weight="500">
-      https://dakly.cc.cd • Open-Source Developer API
+      https://dakly.disheera.site • Open-Source Developer API
     </text>
   </g>
 </svg>
