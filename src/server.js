@@ -53,6 +53,9 @@ app.use(
 
 const allowedOrigins = [
   process.env.FRONTEND_URL,
+  'https://dakly.disheera.site',
+  'http://dakly.disheera.site',
+  'https://dakly.pages.dev',
   'https://dakly.cc.cd',
   'http://dakly.cc.cd',
   'https://dakly.vercel.app',
@@ -144,7 +147,7 @@ app.get('/health', async (req, res) => {
 
 // Official Web Dashboard Redirect
 app.get('/dashboard', globalLimiter, (req, res) => {
-  res.redirect(process.env.FRONTEND_URL || 'https://dakly.cc.cd');
+  res.redirect(process.env.FRONTEND_URL || 'https://dakly.disheera.site');
 });
 
 // API Welcome & Microservice Status (Pure JSON API Engine Status)
@@ -155,7 +158,7 @@ app.get('/', globalLimiter, (req, res) => {
     status: 'ONLINE',
     version: '1.0.0',
     cluster: '100% OPERATIONAL',
-    dashboard: process.env.FRONTEND_URL || 'https://dakly.cc.cd',
+    dashboard: process.env.FRONTEND_URL || 'https://dakly.disheera.site',
     documentation: 'https://github.com/parthpatil1234p-svg/Dakly#readme',
     endpoints: {
       health: 'GET /health',
