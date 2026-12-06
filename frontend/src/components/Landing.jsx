@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowRight, Copy, Check } from 'lucide-react';
 import Dialog from './Dialog';
 import AdBanner from './AdBanner';
+import WaveGridBackground from './ui/wave-grid-background';
 import { API_BASE_URL } from '../services/api';
 
 const repository = 'https://github.com/parthpatil1234p-svg/Dakly';
@@ -23,6 +24,40 @@ export default function Landing({ authMode, setAuthMode, authForm, setAuthForm, 
   const [example, setExample] = useState('otp');
   const [language, setLanguage] = useState('node');
   const [copyState, setCopyState] = useState('');
+  const [heroBandHeight, setHeroBandHeight] = useState(860);
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark'),
+  );
+  const landingRef = useRef(null);
+  const heroSectionRef = useRef(null);
+
+  useEffect(() => {
+    const syncTheme = () => setIsDark(document.documentElement.classList.contains('dark'));
+    syncTheme();
+    const themeObserver = new MutationObserver(syncTheme);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    const measureHeroBand = () => {
+      const root = landingRef.current;
+      const hero = heroSectionRef.current;
+      if (!root || !hero) return;
+      const rootRect = root.getBoundingClientRect();
+      const heroRect = hero.getBoundingClientRect();
+      const nextHeight = Math.max(620, Math.round(heroRect.bottom - rootRect.top));
+      setHeroBandHeight(nextHeight);
+    };
+    measureHeroBand();
+    const ro = new ResizeObserver(measureHeroBand);
+    if (heroSectionRef.current) ro.observe(heroSectionRef.current);
+    window.addEventListener('resize', measureHeroBand);
+
+    return () => {
+      themeObserver.disconnect();
+      ro.disconnect();
+      window.removeEventListener('resize', measureHeroBand);
+    };
+  }, []);
+
   const openAuth = mode => { setAuthMode(mode); setAuthError(''); setAuthOpen(true); };
   const snippets = {
     node: `import { Dakly } from 'dakly';\n\nconst mail = new Dakly({\n  apiKey: process.env.DAKLY_API_KEY,\n  baseUrl: '${API_BASE_URL}'\n});\n\nawait mail.sendOtp({\n  to: 'recipient@example.com',\n  code: '849201',\n  appName: 'Your app'\n});`,
@@ -34,7 +69,30 @@ export default function Landing({ authMode, setAuthMode, authForm, setAuthForm, 
     catch { setCopyState('Copy unavailable. Select the code to copy it.'); }
   }
   return (
-    <div className="landing">
+    <div className="landing" ref={landingRef}>
+      <div
+        className="hero-wave-backdrop"
+        aria-hidden="true"
+        style={{ height: `${heroBandHeight}px` }}
+      >
+        <div className="hero-wave-canvas">
+          <WaveGridBackground
+            gridSize={36}
+            colorBase={isDark ? '#141e19' : '#f4f1e9'}
+            colorHigh={isDark ? '#2c5345' : '#cad3c9'}
+            waveAmplitude={0.36}
+            waveSpeed={5.5}
+            waveFrequency={1.15}
+            waveWidth={3.2}
+            waveMaxHeight={0.36}
+            waveJitter={0.18}
+            vignette={false}
+            exposure={isDark ? 1.55 : 1.85}
+          />
+        </div>
+        <div className="hero-wave-scrim" />
+      </div>
+
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header page-width">
         <Brand />
@@ -45,7 +103,7 @@ export default function Landing({ authMode, setAuthMode, authForm, setAuthForm, 
       </header>
 
       <main id="main">
-        <section className="hero-section page-width" aria-labelledby="hero-title">
+        <section ref={heroSectionRef} className="hero-section page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow"><span className="small-rule" /> Transactional email, from your Gmail.</p>
             <h1 id="hero-title">Your app.<br />Your Gmail.<br />Mail, handled.</h1>
