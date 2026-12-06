@@ -181,8 +181,8 @@ export function WaveGridBackground({
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(colorBase);
 
-    const alphaRange = Math.PI * 0.03;
-    const betaRange = Math.PI * 0.05;
+    const alphaRange = Math.PI * 0.045;
+    const betaRange = Math.PI * 0.075;
     const mouse = new THREE.Vector2(0, 0);
     const lerpedMouse = new THREE.Vector2(0, 0);
 
@@ -271,7 +271,7 @@ export function WaveGridBackground({
     const trailSpacing = 0.1;
 
     const rayPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(bounds, bounds),
+      new THREE.PlaneGeometry(bounds * 3, bounds * 3),
       new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, visible: false }),
     );
     rayPlane.rotation.x = -Math.PI / 2;
@@ -279,7 +279,7 @@ export function WaveGridBackground({
 
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
-    const onPointerMove = (e) => {
+    const emitPointerRipple = (e, isClick = false) => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       if (
@@ -300,22 +300,27 @@ export function WaveGridBackground({
       if (hits.length === 0) return;
       const { x, z } = hits[0].point;
 
-      let distDelta = 0;
-      if (lastPoint) {
+      let distDelta = 0.95;
+      if (!isClick && lastPoint) {
         const dx = x - lastPoint.x;
         const dz = z - lastPoint.z;
         distDelta = Math.sqrt(dx * dx + dz * dz);
         if (distDelta < trailSpacing) return;
       }
+      const impulse = isClick ? 1.45 : Math.max(0.75, Math.min(1.25, distDelta * 2.4));
       if (trail.length >= MAX_TRAIL) trail.shift();
-      trail.push({ x, z, age: 0, distDelta });
+      trail.push({ x, z, age: 0, distDelta: impulse });
       lastPoint = { x, z };
       timeSinceLastMove = 0;
       placingRandom = false;
       randomPointTimer = 0;
     };
 
+    const onPointerMove = (e) => emitPointerRipple(e, false);
+    const onPointerDown = (e) => emitPointerRipple(e, true);
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     const onPointerLeave = () => {
       mouse.set(0, 0);
       lastPoint = null;
@@ -470,8 +475,8 @@ export function WaveGridBackground({
       scene.background = new THREE.Color(p.colorBase);
 
       updateTrail(delta);
-      lerpedMouse.x += (mouse.x - lerpedMouse.x) * 0.04;
-      lerpedMouse.y += (mouse.y - lerpedMouse.y) * 0.04;
+      lerpedMouse.x += (mouse.x - lerpedMouse.x) * 0.085;
+      lerpedMouse.y += (mouse.y - lerpedMouse.y) * 0.085;
       positionCamera(lerpedMouse.x, lerpedMouse.y);
       composer.render();
     };
@@ -486,6 +491,7 @@ export function WaveGridBackground({
       renderer.setAnimationLoop(null);
       window.removeEventListener('resize', applySize);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('pointerleave', onPointerLeave);
       resizeObserver.disconnect();
 

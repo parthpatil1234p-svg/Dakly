@@ -79,12 +79,12 @@ export default function Landing({ authMode, setAuthMode, authForm, setAuthForm, 
           <WaveGridBackground
             gridSize={36}
             colorBase={isDark ? '#141e19' : '#f4f1e9'}
-            colorHigh={isDark ? '#2c5345' : '#cad3c9'}
-            waveAmplitude={0.36}
-            waveSpeed={5.5}
-            waveFrequency={1.15}
-            waveWidth={3.2}
-            waveMaxHeight={0.36}
+            colorHigh={isDark ? '#3b735c' : '#9eb7a9'}
+            waveAmplitude={0.56}
+            waveSpeed={5.8}
+            waveFrequency={1.35}
+            waveWidth={2.9}
+            waveMaxHeight={0.56}
             waveJitter={0.18}
             vignette={false}
             exposure={isDark ? 1.55 : 1.85}

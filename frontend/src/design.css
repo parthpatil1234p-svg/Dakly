@@ -30,10 +30,10 @@ button svg, a svg { flex-shrink: 0; }
 .skip-link:focus { top: 16px; }
 .landing { position: relative; background: var(--paper); }
 .hero-wave-backdrop { position: absolute; inset: 0 0 auto 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--paper); }
-.hero-wave-canvas { position: absolute; inset: 0; opacity: 0.44; }
+.hero-wave-canvas { position: absolute; inset: 0; opacity: 0.56; }
 .hero-wave-scrim { position: absolute; inset: 0; background:
-  linear-gradient(180deg, color-mix(in srgb, var(--paper) 45%, transparent) 0%, transparent 18%, transparent 72%, var(--paper) 100%),
-  radial-gradient(ellipse at 24% 48%, color-mix(in srgb, var(--paper) 58%, transparent) 0%, transparent 62%); }
+  linear-gradient(180deg, color-mix(in srgb, var(--paper) 34%, transparent) 0%, transparent 18%, transparent 74%, var(--paper) 100%),
+  radial-gradient(ellipse at 24% 48%, color-mix(in srgb, var(--paper) 42%, transparent) 0%, transparent 58%); }
 .site-header { position: relative; z-index: 1; min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); border-bottom: 1px solid var(--line); }
 .landing main, .landing footer, .landing > .page-width { position: relative; z-index: 1; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 32px; letter-spacing: -1.6px; font-weight: 750; line-height: 1; color: var(--primary); min-height: 44px; }
