@@ -54,7 +54,6 @@ function overrideVertexShader(vertexShader) {
       '#include <common>',
       /* glsl */ `#include <common>
       varying float vHeight;
-      varying vec2 vGridPos;
       attribute vec2 aOffset;
       uniform sampler2D uTrailTexture;
       uniform int       uTrailCount;
@@ -76,7 +75,6 @@ function overrideVertexShader(vertexShader) {
       /* glsl */ `#include <begin_vertex>
 
       vHeight = 0.0;
-      vGridPos = aOffset;
 
       if ( position.y > 0.0 ) {
         vec2 jitter  = hash2( aOffset ) * uJitter;
@@ -109,8 +107,7 @@ function overrideVertexShader(vertexShader) {
 }
 
 /**
- * Interactive 3D Wave Grid Background (from @vengeanceui/wave-grid-background).
- * Supports parent-element pointer tracking so ripples still react underneath foreground hero copy.
+ * Interactive 3D Wave Grid Background (@vengeanceui/wave-grid-background).
  */
 export function WaveGridBackground({
   children,
@@ -126,8 +123,6 @@ export function WaveGridBackground({
   waveJitter = 0.2,
   autoAnimate = true,
   vignette = true,
-  exposure = 1.95,
-  rainbow = false,
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -142,7 +137,6 @@ export function WaveGridBackground({
     waveMaxHeight,
     waveJitter,
     autoAnimate,
-    rainbow,
   });
   useEffect(() => {
     propsRef.current = {
@@ -155,7 +149,6 @@ export function WaveGridBackground({
       waveMaxHeight,
       waveJitter,
       autoAnimate,
-      rainbow,
     };
   });
 
@@ -166,7 +159,7 @@ export function WaveGridBackground({
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     } catch {
       return;
     }
@@ -184,10 +177,10 @@ export function WaveGridBackground({
     let size = getSize();
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(colorBase);
+    scene.background = new THREE.Color(colorBase).multiplyScalar(0.5);
 
-    const alphaRange = Math.PI * 0.045;
-    const betaRange = Math.PI * 0.075;
+    const alphaRange = Math.PI * 0.03;
+    const betaRange = Math.PI * 0.05;
     const mouse = new THREE.Vector2(0, 0);
     const lerpedMouse = new THREE.Vector2(0, 0);
 
@@ -220,10 +213,10 @@ export function WaveGridBackground({
     positionCamera(0, 0);
     scene.add(camera);
 
-    const ambientLight = new THREE.AmbientLight('#ffffff', 0.85);
+    const ambientLight = new THREE.AmbientLight('#ffffff', 0.5);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight('#ffffff', 2.4);
+    const keyLight = new THREE.DirectionalLight('#ffffff', 4.0);
     keyLight.position.set(-20, 10, 6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -237,7 +230,7 @@ export function WaveGridBackground({
     keyLight.shadow.bias = 0.0001;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#ffffff', 1.1);
+    const fillLight = new THREE.DirectionalLight('#ffffff', 1.0);
     fillLight.position.set(10, 5, -3);
     scene.add(fillLight);
 
@@ -265,8 +258,6 @@ export function WaveGridBackground({
     const colorUniforms = {
       uColorBase: { value: new THREE.Color(colorBase) },
       uColorHigh: { value: new THREE.Color(colorHigh) },
-      uTime: { value: 0 },
-      uRainbow: { value: rainbow ? 1.0 : 0.0 },
     };
 
     const trail = [];
@@ -278,7 +269,7 @@ export function WaveGridBackground({
     const trailSpacing = 0.1;
 
     const rayPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(bounds * 3, bounds * 3),
+      new THREE.PlaneGeometry(bounds * 2, bounds * 2),
       new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, visible: false }),
     );
     rayPlane.rotation.x = -Math.PI / 2;
@@ -286,7 +277,7 @@ export function WaveGridBackground({
 
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
-    const emitPointerRipple = (e, isClick = false) => {
+    const onPointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       if (
@@ -307,27 +298,21 @@ export function WaveGridBackground({
       if (hits.length === 0) return;
       const { x, z } = hits[0].point;
 
-      let distDelta = 0.95;
-      if (!isClick && lastPoint) {
+      let distDelta = 0.5;
+      if (lastPoint) {
         const dx = x - lastPoint.x;
         const dz = z - lastPoint.z;
         distDelta = Math.sqrt(dx * dx + dz * dz);
         if (distDelta < trailSpacing) return;
       }
-      const impulse = isClick ? 1.45 : Math.max(0.75, Math.min(1.25, distDelta * 2.4));
       if (trail.length >= MAX_TRAIL) trail.shift();
-      trail.push({ x, z, age: 0, distDelta: impulse });
+      trail.push({ x, z, age: 0, distDelta: Math.max(distDelta, 0.45) });
       lastPoint = { x, z };
       timeSinceLastMove = 0;
       placingRandom = false;
       randomPointTimer = 0;
     };
-
-    const onPointerMove = (e) => emitPointerRipple(e, false);
-    const onPointerDown = (e) => emitPointerRipple(e, true);
-
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     const onPointerLeave = () => {
       mouse.set(0, 0);
       lastPoint = null;
@@ -390,25 +375,15 @@ export function WaveGridBackground({
           '#include <common>',
           `#include <common>
           varying float vHeight;
-          varying vec2  vGridPos;
           uniform vec3  uColorBase;
           uniform vec3  uColorHigh;
-          uniform float uMaxHeight;
-          uniform float uTime;
-          uniform float uRainbow;`,
+          uniform float uMaxHeight;`,
         )
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
           float t = clamp( vHeight / uMaxHeight, 0.0, 1.0 );
-          if ( uRainbow > 0.5 ) {
-            float waveAmt = smoothstep( 0.03, 0.72, abs( vHeight ) / max( uMaxHeight, 0.001 ) );
-            float hue = fract( ( vGridPos.x - vGridPos.y ) * 0.045 + vHeight * 1.15 - uTime * 0.22 );
-            vec3 spectrum = 0.56 + 0.44 * cos( 6.28318 * ( hue + vec3( 0.0, 0.33, 0.67 ) ) );
-            diffuseColor.rgb = mix( uColorBase, spectrum, waveAmt );
-          } else {
-            diffuseColor.rgb = mix( uColorBase, uColorHigh, t );
-          }`,
+          diffuseColor.rgb = mix( uColorBase, uColorHigh, t );`,
         );
     };
 
@@ -442,10 +417,10 @@ export function WaveGridBackground({
     offsetAttribute.needsUpdate = true;
 
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = exposure;
+    renderer.toneMappingExposure = 1.95;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.setClearColor(colorBase);
+    renderer.setClearColor('#808080');
     renderer.setSize(size.width, size.height);
     renderer.setPixelRatio(size.pixelRatio);
 
@@ -474,7 +449,6 @@ export function WaveGridBackground({
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clock = new THREE.Clock();
-    // Emit one gentle initial ripple so cubes are gently sculpted on first frame
     addRandomPoint();
 
     const renderFrame = () => {
@@ -489,13 +463,11 @@ export function WaveGridBackground({
       trailUniforms.uMaxHeight.value = p.waveMaxHeight;
       colorUniforms.uColorBase.value.set(p.colorBase);
       colorUniforms.uColorHigh.value.set(p.colorHigh);
-      colorUniforms.uTime.value += delta;
-      colorUniforms.uRainbow.value = p.rainbow ? 1.0 : 0.0;
-      scene.background = new THREE.Color(p.colorBase);
+      scene.background = new THREE.Color(p.colorBase).multiplyScalar(0.5);
 
       updateTrail(delta);
-      lerpedMouse.x += (mouse.x - lerpedMouse.x) * 0.085;
-      lerpedMouse.y += (mouse.y - lerpedMouse.y) * 0.085;
+      lerpedMouse.x += (mouse.x - lerpedMouse.x) * 0.04;
+      lerpedMouse.y += (mouse.y - lerpedMouse.y) * 0.04;
       positionCamera(lerpedMouse.x, lerpedMouse.y);
       composer.render();
     };
@@ -510,7 +482,6 @@ export function WaveGridBackground({
       renderer.setAnimationLoop(null);
       window.removeEventListener('resize', applySize);
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('pointerleave', onPointerLeave);
       resizeObserver.disconnect();
 
@@ -524,7 +495,7 @@ export function WaveGridBackground({
       renderer.dispose();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gridSize, vignette, exposure]);
+  }, [gridSize, vignette]);
 
   return (
     <div ref={containerRef} className={cn('relative h-full w-full overflow-hidden', className)}>

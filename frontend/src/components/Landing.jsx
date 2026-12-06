@@ -77,18 +77,9 @@ export default function Landing({ authMode, setAuthMode, authForm, setAuthForm, 
       >
         <div className="hero-wave-canvas">
           <WaveGridBackground
-            gridSize={36}
             colorBase={isDark ? '#141e19' : '#f4f1e9'}
-            colorHigh={isDark ? '#3b735c' : '#9eb7a9'}
-            rainbow
-            waveAmplitude={0.58}
-            waveSpeed={5.8}
-            waveFrequency={1.35}
-            waveWidth={3.0}
-            waveMaxHeight={0.58}
-            waveJitter={0.18}
+            colorHigh={isDark ? '#2a8563' : '#0055ff'}
             vignette={false}
-            exposure={isDark ? 1.55 : 1.85}
           />
         </div>
         <div className="hero-wave-scrim" />
