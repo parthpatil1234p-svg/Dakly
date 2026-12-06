@@ -54,6 +54,7 @@ function overrideVertexShader(vertexShader) {
       '#include <common>',
       /* glsl */ `#include <common>
       varying float vHeight;
+      varying vec2 vGridPos;
       attribute vec2 aOffset;
       uniform sampler2D uTrailTexture;
       uniform int       uTrailCount;
@@ -75,6 +76,7 @@ function overrideVertexShader(vertexShader) {
       /* glsl */ `#include <begin_vertex>
 
       vHeight = 0.0;
+      vGridPos = aOffset;
 
       if ( position.y > 0.0 ) {
         vec2 jitter  = hash2( aOffset ) * uJitter;
@@ -125,6 +127,7 @@ export function WaveGridBackground({
   autoAnimate = true,
   vignette = true,
   exposure = 1.95,
+  rainbow = false,
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -139,6 +142,7 @@ export function WaveGridBackground({
     waveMaxHeight,
     waveJitter,
     autoAnimate,
+    rainbow,
   });
   useEffect(() => {
     propsRef.current = {
@@ -151,6 +155,7 @@ export function WaveGridBackground({
       waveMaxHeight,
       waveJitter,
       autoAnimate,
+      rainbow,
     };
   });
 
@@ -260,6 +265,8 @@ export function WaveGridBackground({
     const colorUniforms = {
       uColorBase: { value: new THREE.Color(colorBase) },
       uColorHigh: { value: new THREE.Color(colorHigh) },
+      uTime: { value: 0 },
+      uRainbow: { value: rainbow ? 1.0 : 0.0 },
     };
 
     const trail = [];
@@ -383,15 +390,25 @@ export function WaveGridBackground({
           '#include <common>',
           `#include <common>
           varying float vHeight;
+          varying vec2  vGridPos;
           uniform vec3  uColorBase;
           uniform vec3  uColorHigh;
-          uniform float uMaxHeight;`,
+          uniform float uMaxHeight;
+          uniform float uTime;
+          uniform float uRainbow;`,
         )
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
           float t = clamp( vHeight / uMaxHeight, 0.0, 1.0 );
-          diffuseColor.rgb = mix( uColorBase, uColorHigh, t );`,
+          if ( uRainbow > 0.5 ) {
+            float waveAmt = smoothstep( 0.03, 0.72, abs( vHeight ) / max( uMaxHeight, 0.001 ) );
+            float hue = fract( ( vGridPos.x - vGridPos.y ) * 0.045 + vHeight * 1.15 - uTime * 0.22 );
+            vec3 spectrum = 0.56 + 0.44 * cos( 6.28318 * ( hue + vec3( 0.0, 0.33, 0.67 ) ) );
+            diffuseColor.rgb = mix( uColorBase, spectrum, waveAmt );
+          } else {
+            diffuseColor.rgb = mix( uColorBase, uColorHigh, t );
+          }`,
         );
     };
 
@@ -472,6 +489,8 @@ export function WaveGridBackground({
       trailUniforms.uMaxHeight.value = p.waveMaxHeight;
       colorUniforms.uColorBase.value.set(p.colorBase);
       colorUniforms.uColorHigh.value.set(p.colorHigh);
+      colorUniforms.uTime.value += delta;
+      colorUniforms.uRainbow.value = p.rainbow ? 1.0 : 0.0;
       scene.background = new THREE.Color(p.colorBase);
 
       updateTrail(delta);
