@@ -549,7 +549,7 @@ async function trackClick(req, res) {
       } catch (_) {}
     }
 
-    const defaultFrontend = process.env.FRONTEND_URL || 'https://dakly.disheera.site';
+    const defaultFrontend = process.env.FRONTEND_URL || 'https://dakly.cc.cd';
 
     // Safety check: only redirect to valid http/https URLs to prevent javascript: or file: exploits
     if (!targetUrl || (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://'))) {
@@ -616,7 +616,7 @@ async function trackClick(req, res) {
     return res.redirect(302, safeDestination);
   } catch (error) {
     console.error('Track Click Error:', error.message);
-    res.redirect(302, process.env.FRONTEND_URL || 'https://dakly.disheera.site');
+    res.redirect(302, process.env.FRONTEND_URL || 'https://dakly.cc.cd');
   }
 }
 

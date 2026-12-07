@@ -87,7 +87,7 @@ sequenceDiagram
 ## Quick Start: Getting an API Key
 
 ### Option A: Web Dashboard
-1. Open the **Dakly Dashboard** at [https://dakly.disheera.site](https://dakly.disheera.site) (or run locally at `http://localhost:5173`).
+1. Open the **Dakly Dashboard** at [https://dakly.cc.cd](https://dakly.cc.cd) (or run locally at `http://localhost:5173`).
 2. Register an account with your name, email, and password.
 3. Click **Projects** ➔ **+ Add Project**:
    - **Project Name:** e.g., `Acme Portal`
@@ -98,12 +98,12 @@ sequenceDiagram
 ### Option B: HTTP API Registration
 ```bash
 # 1. Register developer account
-curl -X POST https://dakly.disheera.site/api/auth/register \
+curl -X POST https://dakly.cc.cd/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"name": "Dev User", "email": "dev@example.com", "password": "yourPassword123"}'
 
 # 2. Create project and generate API key
-curl -X POST https://dakly.disheera.site/api/projects \
+curl -X POST https://dakly.cc.cd/api/projects \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <YOUR_JWT_TOKEN>" \
   -d '{
@@ -190,7 +190,7 @@ If you prefer standard HTTP requests without installing packages, call `POST /ap
 ### 1. Node.js `fetch` (ESM / Next.js / Express)
 ```javascript
 const DAKLY_API_KEY = process.env.DAKLY_API_KEY;
-const DAKLY_ENDPOINT = 'https://dakly.disheera.site/api/send';
+const DAKLY_ENDPOINT = 'https://dakly.cc.cd/api/send';
 
 export async function sendOtpEmail(to, otpCode, userName = 'User') {
   const response = await fetch(DAKLY_ENDPOINT, {
@@ -224,7 +224,7 @@ export async function sendOtpEmail(to, otpCode, userName = 'User') {
 import requests
 
 DAKLY_API_KEY = "gkey_live_..."
-DAKLY_ENDPOINT = "https://dakly.disheera.site/api/send"
+DAKLY_ENDPOINT = "https://dakly.cc.cd/api/send"
 
 def send_email(to_email, subject, html_content, attachments=None):
     payload = {
@@ -245,7 +245,7 @@ def send_email(to_email, subject, html_content, attachments=None):
 
 ### 3. cURL
 ```bash
-curl -X POST https://dakly.disheera.site/api/send \
+curl -X POST https://dakly.cc.cd/api/send \
   -H "Content-Type: application/json" \
   -H "x-api-key: gkey_live_YOUR_API_KEY" \
   -d '{
