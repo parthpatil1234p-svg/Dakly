@@ -226,4 +226,4 @@ app.post('/api/welcome', async (req, res) => {
 ---
 
 ## 📄 License
-MIT © [Dakly Technologies](https://dakly.cc.cd)
+MIT © [Disheera Technologies](https://dakly.cc.cd)

@@ -5,6 +5,7 @@
 ## Overview
 Dakly solves the high cost and strict domain verification roadblocks of traditional transactional email providers (e.g., Resend, SendGrid, Postmark) by enabling developers to securely leverage free Gmail and Google Workspace accounts with zero credit cards, zero domain DNS setup, and zero monthly subscriptions.
 
+- **Developed By**: Disheera Technologies
 - **Website**: https://dakly.cc.cd
 - **Live Engine API**: https://dakly-engin.vercel.app
 - **GitHub Repository**: https://github.com/parthpatil1234p-svg/Dakly

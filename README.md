@@ -443,4 +443,4 @@ npm run dev
 
 ## License
 
-Distributed under the **MIT License**. Created by [Parth Patil](https://github.com/parthpatil1234p-svg).
+Distributed under the **MIT License**. Developed by [Disheera Technologies](https://dakly.cc.cd) ([Parth Patil](https://github.com/parthpatil1234p-svg)).

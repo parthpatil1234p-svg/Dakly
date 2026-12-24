@@ -3,7 +3,7 @@
  * The High-Performance Free Gmail Microservice for Developers
  * 
  * @license MIT
- * @copyright (c) 2026 Dakly Technologies
+ * @copyright (c) 2026 Disheera Technologies
  */
 
 'use strict';

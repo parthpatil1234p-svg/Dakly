@@ -6,7 +6,7 @@ setup(
     description="Official Python SDK for Dakly - The High-Performance Free Gmail Microservice for Developers",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
-    author="Dakly Technologies",
+    author="Disheera Technologies",
     author_email="support@dakly.com",
     url="https://dakly.cc.cd",
     packages=find_packages(),

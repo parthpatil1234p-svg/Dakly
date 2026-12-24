@@ -2403,7 +2403,7 @@ console.log('Delivered! Tracking ID:', result.trackingId);`;
                   <strong>Last Updated: November 2026</strong>
                 </p>
                 <p>
-                  Dakly ("we", "our", or "service") is dedicated to protecting your privacy. This Privacy Policy details how we collect, use, and protect your information when using the Dakly transactional email microservice and dashboard.
+                  Dakly, developed and operated by <strong>Disheera Technologies</strong> ("we", "our", or "service"), is dedicated to protecting your privacy. This Privacy Policy details how we collect, use, and protect your information when using the Dakly transactional email microservice and dashboard.
                 </p>
 
                 <h4 className="font-bold text-slate-900 dark:text-white pt-2">1. Information We Collect & Encryption</h4>
@@ -2456,7 +2456,7 @@ console.log('Delivered! Tracking ID:', result.trackingId);`;
                   <strong>Last Updated: November 2026</strong>
                 </p>
                 <p>
-                  By accessing or using Dakly, you agree to be bound by these Terms of Service.
+                  By accessing or using Dakly (operated by <strong>Disheera Technologies</strong>), you agree to be bound by these Terms of Service.
                 </p>
 
                 <h4 className="font-bold text-slate-900 dark:text-white pt-2">1. Acceptable Use & Anti-Spam Policy</h4>
@@ -5574,7 +5574,7 @@ curl -X POST "${API_BASE_URL}/api/send" \\
       
 
       <footer className="console-footer">
-        <span>Dakly / Your email workspace</span>
+        <span>Dakly by Disheera Technologies · Your email workspace</span>
         <nav aria-label="Legal and support links">
           <a href="mailto:daklysupport@disheera.site">Support</a>
           <button type="button" onClick={() => setShowPrivacyModal(true)}>Privacy</button>
